@@ -1,0 +1,12 @@
+{
+  "name": "eco-estudio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node --use-system-ca --use-env-proxy --env-file-if-exists=.env server.js",
+    "test": "node --test"
+  },
+  "dependencies": { "@msgpack/msgpack": "3.1.3" }
+}

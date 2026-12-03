@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101819">
+  <meta name="description" content="Crea audio en español a partir de una muestra de voz autorizada.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+  <title>Eco Estudio</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><img src="/icon-192.png" alt="" width="36" height="36"> Eco Estudio</a>
+    <button id="install" class="quiet" type="button" hidden>Instalar</button>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">Tu voz, <em>nuevas palabras.</em></h1>
+        <p>Graba o sube una muestra para darle voz a un texto nuevo.</p>
+      </div>
+      <div class="wave" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+    </section>
+    <p id="engine" class="notice" role="status">Conectando con el servidor…</p>
+    <form id="studio">
+      <div class="panels">
+        <section class="panel" aria-labelledby="sample-title">
+          <h2 id="sample-title">Muestra de voz</h2>
+          <p>Usa una grabación de 3 a 30 segundos. Para un mejor resultado, habla con claridad y sin música de fondo.</p>
+          <div class="capture">
+            <p class="capture-mark" aria-hidden="true">◉</p>
+            <div class="actions">
+              <button id="record" class="secondary" type="button">Grabar</button>
+              <label class="secondary file-button">Subir audio <input id="file" type="file" accept="audio/*,.wav,.mp3,.m4a,.webm,.ogg,.flac,.mp4"></label>
+            </div>
+            <p id="sample-info" class="caption" aria-live="polite">Hasta 12 MB</p>
+          </div>
+          <div id="sample-player" class="player" hidden>
+            <audio id="sample-audio" controls preload="metadata" aria-label="Escuchar muestra"></audio>
+            <button id="remove-sample" class="quiet" type="button">Eliminar muestra</button>
+          </div>
+          <label for="transcript">¿Qué dice la muestra?</label>
+          <textarea id="transcript" required maxlength="700" rows="3" placeholder="Escribe exactamente lo que se escucha."></textarea>
+        </section>
+        <section class="panel" aria-labelledby="text-title">
+          <h2 id="text-title">Texto nuevo</h2>
+          <p>Escribe lo que quieres escuchar con la voz de la muestra.</p>
+          <label class="sr-only" for="text">Texto nuevo</label>
+          <textarea id="text" required maxlength="500" rows="7" placeholder="Hoy tengo una historia que contar…"></textarea>
+          <p class="caption count" id="count">0 / 500</p>
+          <label class="consent">
+            <input id="consent" type="checkbox" required>
+            <span>Esta voz es mía o tengo autorización de la persona para usarla. Acepto enviar la muestra y los textos a Fish Audio al generar.</span>
+          </label>
+          <button id="generate" class="primary" type="submit" disabled>Generar audio</button>
+          <p id="message" class="caption" role="status"></p>
+        </section>
+      </div>
+    </form>
+    <section id="result" class="panel result" aria-labelledby="result-title" hidden>
+      <div>
+        <h2 id="result-title">Audio generado</h2>
+        <p>Creado con una voz sintética.</p>
+      </div>
+      <audio id="generated-audio" controls preload="metadata" aria-label="Escuchar audio generado"></audio>
+      <div class="actions">
+        <a id="download" class="secondary" download="eco-estudio.mp3">Descargar MP3</a>
+        <button id="remove-result" class="quiet" type="button">Eliminar audio</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

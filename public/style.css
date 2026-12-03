@@ -1,0 +1,67 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #101819;
+  color: #f3f5ef;
+  --muted: #b9c7c3;
+  --accent: #c9fa8d;
+  --border: #354847;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.topbar { border-bottom: 1px solid var(--border); padding: .85rem max(1.2rem, calc((100% - 67rem) / 2)); display: flex; align-items: center; justify-content: space-between; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; color: inherit; text-decoration: none; font-weight: 720; white-space: nowrap; }
+.brand img { border-radius: .55rem; }
+main { max-width: 69.4rem; margin: auto; padding: 2.75rem 1.2rem; }
+.intro { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1rem 2.5rem; margin-bottom: 1.6rem; }
+h1 { margin: 0; font-size: clamp(2.75rem, 7vw, 5.4rem); font-weight: 720; letter-spacing: -.075em; line-height: .98; }
+h1 em { color: var(--accent); font-style: normal; }
+p { line-height: 1.5; color: var(--muted); margin: .5rem 0 1rem; }
+.intro p { margin: 1rem 0 0; font-size: 1.13rem; }
+.wave { display: flex; align-items: center; gap: .33rem; height: 6rem; }
+.wave i { background: var(--accent); opacity: .75; border-radius: 2rem; width: .27rem; height: 31%; }
+.wave i:nth-child(3n) { height: 50%; }
+.wave i:nth-child(5n) { height: 75%; }
+.wave i:nth-child(7n) { height: 100%; }
+.wave i:nth-child(4n) { height: 16%; }
+.wave i:first-child, .wave i:last-child { height: 8%; }
+.notice { padding: .8rem 1rem; border-radius: .75rem; border: 1px solid var(--border); margin-bottom: 1.25rem; background: #1b2825; }
+.panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
+.panel { border: 1px solid var(--border); border-radius: 1.05rem; padding: clamp(1rem, 3vw, 1.7rem); background: #172222; min-width: 0; }
+h2 { margin: 0; font-size: 1.37rem; letter-spacing: -.025em; }
+label { display: block; font-weight: 590; margin: 0 0 .45rem; }
+.capture { border: 1px dashed #566962; border-radius: .8rem; background: #131d1d; padding: .8rem; text-align: center; margin-bottom: 1rem; }
+.capture-mark { font-size: 1.4rem; color: var(--accent); margin: 0 auto .4rem; }
+.caption { font-size: .86rem; margin: .6rem 0 0; overflow-wrap: anywhere; }
+.caption:empty { display: none; }
+.caption[data-error] { color: #ffb9a9; }
+.actions { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+.capture .actions { justify-content: center; }
+button, .secondary { font: inherit; font-weight: 670; border-radius: .55rem; padding: .58rem .9rem; min-height: 2.75rem; cursor: pointer; }
+.secondary, .quiet { color: inherit; background: #233332; border: 1px solid #4a615f; text-decoration: none; }
+.quiet { background: transparent; }
+button:disabled { opacity: .5; cursor: default; }
+button:hover:not(:disabled), .secondary:hover { filter: brightness(1.14); }
+.file-button { position: relative; margin: 0; }
+.file-button:focus-within { outline: 2px solid var(--accent); outline-offset: 4px; }
+.file-button input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.file-button:has(input:disabled) { opacity: .5; }
+textarea { display: block; font: inherit; color: inherit; background: #101819; width: 100%; border: 1px solid #4a615f; border-radius: .55rem; padding: .75rem .85rem; resize: vertical; }
+textarea::placeholder { color: #99aba9; }
+.count { text-align: right; }
+.consent { display: flex; gap: .6rem; align-items: start; margin: 1rem 0; font-size: .9rem; color: var(--muted); line-height: 1.5; }
+.consent input { flex: none; width: 1.15rem; height: 1.15rem; accent-color: var(--accent); }
+.primary { width: 100%; background: var(--accent); color: #17231b; border: 1px solid transparent; }
+.player { margin: 0 0 1rem; }
+audio { width: 100%; display: block; margin-bottom: .45rem; }
+.result { display: grid; grid-template-columns: auto minmax(12rem, 1fr) auto; align-items: center; gap: 1rem; margin-top: 1.15rem; }
+.result audio, .result p { margin-bottom: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 760px) {
+  main { padding-top: 2rem; }
+  .panels, .result { grid-template-columns: 1fr; }
+  .wave { display: none; }
+  .intro { display: block; }
+}
