@@ -7,9 +7,11 @@ import { encode } from '@msgpack/msgpack';
 
 const MAX_UPLOAD = 12 * 1024 * 1024;
 const BYTES_PER_SECOND = 48_000;
+const ANDROID_ORIGIN = 'https://appassets.androidplatform.net';
 const assets = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
   ['/app.js', ['app.js', 'text/javascript; charset=utf-8']],
+  ['/android.js', ['android.js', 'text/javascript; charset=utf-8']],
   ['/style.css', ['style.css', 'text/css; charset=utf-8']],
   ['/manifest.webmanifest', ['manifest.webmanifest', 'application/manifest+json']],
   ['/icon-192.png', ['icon-192.png', 'image/png']],
@@ -189,6 +191,18 @@ export function createApp({ apiKey, password, requestProvider = fetch } = {}) {
       response.end(JSON.stringify(data));
     };
     const path = request.url?.split('?')[0];
+    const androidApi = request.headers.origin === ANDROID_ORIGIN &&
+      (path === '/api/status' || path === '/api/generate');
+    if (androidApi) {
+      response.setHeader('Access-Control-Allow-Origin', ANDROID_ORIGIN);
+      response.setHeader('Vary', 'Origin');
+      if (request.method === 'OPTIONS') {
+        response.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+        response.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type, X-Eco-Request');
+        response.writeHead(204);
+        return response.end();
+      }
+    }
     try {
       if (!authorized(request.headers.authorization, password)) {
         response.setHeader('WWW-Authenticate', 'Basic realm="Eco Estudio", charset="UTF-8"');

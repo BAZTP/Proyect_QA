@@ -65,3 +65,19 @@ audio { width: 100%; display: block; margin-bottom: .45rem; }
   .wave { display: none; }
   .intro { display: block; }
 }
+
+.connection { margin-bottom: 1rem; }
+.connection summary { cursor: pointer; font-weight: 670; }
+.connection form { margin-top: 1rem; }
+.connection input {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  padding: .7rem;
+  margin-bottom: .75rem;
+  background: #101819;
+  border: 1px solid #4a615f;
+  border-radius: .55rem;
+  color: inherit;
+  font: inherit;
+}

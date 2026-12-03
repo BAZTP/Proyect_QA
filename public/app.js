@@ -1,3 +1,5 @@
+import { connectAndroid, installAndroidDownload, isAndroid, studioRequest } from './android.js';
+
 const byId = (id) => document.getElementById(id);
 const form = byId('studio');
 const record = byId('record');
@@ -167,7 +169,7 @@ form.addEventListener('submit', async (event) => {
   updateControls();
   message('Enviando la muestra y generando el audio. Puede tardar hasta un minuto y medio.');
   try {
-    const response = await fetch('/api/generate', {
+    const response = await studioRequest('/api/generate', {
       method: 'POST',
       headers: { 'X-Eco-Request': 'generate' },
       body,
@@ -196,6 +198,7 @@ form.addEventListener('submit', async (event) => {
 const install = byId('install');
 let installPrompt;
 window.addEventListener('beforeinstallprompt', (event) => {
+  if (isAndroid) return;
   event.preventDefault();
   installPrompt = event;
   install.hidden = false;
@@ -208,15 +211,33 @@ install.addEventListener('click', () => {
 
 updateControls();
 const engine = byId('engine');
-fetch('/api/status')
+function refreshEngine(pending = false) {
+  configured = false;
+  updateControls();
+  engine.hidden = false;
+  engine.textContent = pending ? 'Conectando con el servidor…' : 'Configura el servidor de voz para generar audio.';
+  if (!pending) return;
+
+  return studioRequest('/api/status')
   .then(async (response) => {
-    if (!response.ok) throw new Error('Servidor no disponible.');
+    if (!response.ok) throw new Error(response.status === 401 ? 'Revisa la contraseña del estudio.' : 'Servidor no disponible.');
     const status = await response.json();
     configured = status.configured;
     engine.hidden = configured;
     engine.textContent = 'Puedes probar la grabación o carga. La generación se activa cuando se configura Fish Audio en el servidor.';
     updateControls();
   })
-  .catch(() => {
-    engine.textContent = 'No se pudo conectar con el servidor. Recarga la página para volver a intentar.';
+  .catch((error) => {
+    engine.textContent = error.name === 'TypeError' || error.name === 'TimeoutError'
+      ? 'No se pudo conectar. Comprueba la dirección HTTPS y vuelve a intentarlo.'
+      : error.message;
+    throw error;
   });
+}
+
+if (isAndroid) {
+  connectAndroid(refreshEngine);
+  installAndroidDownload(download, () => resultUrl, message);
+} else {
+  refreshEngine(true).catch(() => {});
+}

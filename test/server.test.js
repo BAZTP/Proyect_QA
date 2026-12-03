@@ -70,3 +70,24 @@ test('normalizes the sample, sends the exact transcript and returns provider MP3
   assert.equal(normalized.readUInt32LE(40), 4 * 48000);
   assert.equal(payload.format, 'mp3');
 });
+
+test('allows Android API preflight and keeps password protection on the actual request', async (t) => {
+  const url = await fixture(t, { password: 'test-password' });
+  const origin = 'https://appassets.androidplatform.net';
+  const preflight = await fetch(url + '/api/generate', {
+    method: 'OPTIONS',
+    headers: {
+      Origin: origin,
+      'Access-Control-Request-Method': 'POST',
+      'Access-Control-Request-Headers': 'authorization,x-eco-request',
+    },
+  });
+  assert.equal(preflight.status, 204);
+  assert.equal(preflight.headers.get('access-control-allow-origin'), origin);
+  assert.match(preflight.headers.get('access-control-allow-headers'), /Authorization/);
+  const response = await fetch(url + '/api/status', { headers: { Origin: origin } });
+  assert.equal(response.status, 401);
+  assert.equal(response.headers.get('access-control-allow-origin'), origin);
+  const outside = await fetch(url + '/api/status', { headers: { Origin: 'https://example.com' } });
+  assert.equal(outside.headers.get('access-control-allow-origin'), null);
+});

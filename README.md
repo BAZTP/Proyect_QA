@@ -29,3 +29,16 @@ npm test
 ```
 
 Las pruebas ejecutan FFmpeg y verifican la integración HTTP con un proveedor simulado. Para verificar la fidelidad real, graba tu voz y compara una frase nueva generada con la misma frase grabada por ti. La calidad depende de la muestra y del modelo.
+
+## APK para Android
+
+El APK incluye la interfaz de Eco Estudio y funciona en Android 11 o posterior. Para generar audio, abre **Servidor de voz**, indica la URL HTTPS directa del servidor Node de Eco Estudio, escribe la contraseña del estudio y pulsa **Conectar**. La URL se recuerda en el dispositivo. La contraseña se mantiene en memoria mientras la app está abierta. El servidor debe tener configurada la clave de Fish Audio. Un enlace de vista previa de Codex requiere una sesión de Codex y no sirve como URL directa para el APK.
+
+Para compilar un APK firmado para pruebas, instala la plataforma Android 35 y Build Tools 35.0.0 en el SDK de Android. Con el JDK y `zip` instalados, ejecuta:
+
+```sh
+export ANDROID_HOME=/ruta/al/sdk
+./android/build-apk.sh
+```
+
+El resultado se guarda en `android/out/Eco-Estudio.apk`. Mantén el archivo `android/out/debug.keystore` si quieres instalar futuras compilaciones de prueba como actualizaciones. Para distribución pública se necesita una clave de firma de publicación.
