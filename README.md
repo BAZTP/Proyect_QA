@@ -16,9 +16,21 @@ Abre http://127.0.0.1:3000. La grabación funciona en localhost o HTTPS. Para us
 
 ## Activar la generación
 
-1. Consigue una clave del servicio [Fish Audio](https://fish.audio/) y configura `FISH_AUDIO_API_KEY` en `.env`. Reinicia el servidor. La clave permanece en el servidor. La app usa el modelo gratuito de la API, sujeto a las condiciones de Fish Audio.
-2. Si el servidor debe escuchar fuera de localhost, configura `HOST=0.0.0.0`, `APP_PASSWORD` con al menos 16 caracteres y ponlo detrás de HTTPS. Usa el usuario `eco` y esa contraseña cuando el navegador los pida. Conserva en privado el servicio y sus credenciales.
-3. Graba o sube entre 3 y 30 segundos de voz clara (hasta 12 MB). Escribe la transcripción exacta, escribe la frase nueva y confirma tu autorización. Con 10 a 30 segundos de voz clara suele mejorar el resultado.
+### Crear una clave gratuita de Fish Audio
+
+Eco Estudio usa `s2.1-pro-free`. Fish Audio permite probar este modelo con una cuenta nueva, sin cargar saldo ni registrar una tarjeta, según sus condiciones de uso. [Precios y límites de la API](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits)
+
+1. Crea una cuenta en Fish Audio, verifica tu correo e inicia sesión. [Panel de desarrolladores](https://fish.audio/app/developers/get-started/)
+2. En **Get Started**, pulsa **Get your API key**. Copia la clave cuando aparezca y guárdala en un lugar seguro. [Guía oficial de Fish Audio](https://docs.fish.audio/developer-guide/getting-started/api-key)
+3. Pega la clave como valor de `FISH_AUDIO_API_KEY` en el archivo local `.env`. Guarda el archivo y ejecuta `npm start`. Si el servidor ya está corriendo, reinícialo para cargar la clave.
+
+Mantén la clave en el servidor. El repositorio incluye `.env.example` con el campo vacío y Git ignora `.env`. En el APK, el campo **Contraseña del estudio** corresponde a `APP_PASSWORD`, la contraseña que defines para tu servidor.
+
+### Probar la generación
+
+1. Abre Eco Estudio en el navegador. Si el servidor debe escuchar fuera de localhost, configura `HOST=0.0.0.0`, define `APP_PASSWORD` con al menos 16 caracteres y sirve la app por HTTPS. Usa el usuario `eco` y esa contraseña cuando el navegador los pida.
+2. Graba o sube entre 3 y 30 segundos de voz clara (hasta 12 MB) y escribe la transcripción exacta. Con 10 a 30 segundos de voz clara suele mejorar el resultado.
+3. Escribe la frase nueva, confirma que tienes permiso para usar la voz y pulsa **Generar audio**. Reproduce el resultado o descárgalo como MP3.
 
 El servidor valida y convierte la muestra a WAV mono, luego la envía con los textos al modelo `s2.1-pro-free` mediante la [API de síntesis de Fish Audio](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech). Usa una referencia por solicitud y devuelve un MP3. El servidor procesa los archivos en memoria y no crea un perfil de voz persistente. La app conserva la muestra y el último resultado en la pestaña. El botón de eliminación libera la copia de la app, mientras que las descargas se gestionan desde el dispositivo. Revisa las condiciones de Fish Audio para conocer el tratamiento de los datos recibidos por el proveedor.
 
