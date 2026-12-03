@@ -142,7 +142,7 @@ async function synthesize(apiKey, input, signal, requestProvider) {
       headers: {
         authorization: 'Bearer ' + apiKey,
         'content-type': 'application/msgpack',
-        model: 's2.1-pro',
+        model: 's2.1-pro-free',
       },
       body: encode({
         text: input.text,

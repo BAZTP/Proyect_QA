@@ -61,6 +61,7 @@ test('normalizes the sample, sends the exact transcript and returns provider MP3
   assert.deepEqual(Buffer.from(await response.arrayBuffer()), mp3);
   assert.equal(providerCall.url, 'https://api.fish.audio/v1/tts');
   assert.equal(providerCall.options.headers.authorization, 'Bearer test-token');
+  assert.equal(providerCall.options.headers.model, 's2.1-pro-free');
   const payload = decode(providerCall.options.body);
   assert.equal(payload.text, 'Un texto completamente nuevo.');
   assert.equal(payload.references[0].text, 'Transcripción de la muestra.');
