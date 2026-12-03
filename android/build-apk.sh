@@ -14,6 +14,13 @@ mkdir -p "$work/res/drawable-nodpi" "$work/assets" "$work/classes" "$work/dex"
 mkdir -p "$(dirname "$output")" "$(dirname "$keystore")"
 cp "$project/public/icon-192.png" "$work/res/drawable-nodpi/eco.png"
 cp "$project/public/"* "$work/assets/"
+if [[ -n "${ECO_PREVIEW_URL:-}" ]]; then
+  if [[ ! "$ECO_PREVIEW_URL" =~ ^https://[a-zA-Z0-9.-]+/?$ ]]; then
+    printf '%s\n' 'ECO_PREVIEW_URL debe ser una URL HTTPS sin ruta ni credenciales.' >&2
+    exit 1
+  fi
+  printf '%s\n' "$ECO_PREVIEW_URL" > "$work/assets/preview-url.txt"
+fi
 
 "$tools/aapt2" compile --dir "$work/res" -o "$work/resources.zip"
 "$tools/aapt2" link -I "$android_jar" --manifest "$project/android/AndroidManifest.xml" \

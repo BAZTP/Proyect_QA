@@ -215,7 +215,7 @@ function refreshEngine(pending = false) {
   configured = false;
   updateControls();
   engine.hidden = false;
-  engine.textContent = pending ? 'Conectando con el servidor…' : 'Configura el servidor de voz para generar audio.';
+  engine.textContent = pending ? 'Conectando con el servidor…' : 'Configura el servidor para generar audio dentro de la app.';
   if (!pending) return;
 
   return studioRequest('/api/status')

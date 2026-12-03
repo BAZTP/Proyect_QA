@@ -18,9 +18,12 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
+import java.io.BufferedReader;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
 public final class MainActivity extends Activity {
@@ -34,6 +37,7 @@ public final class MainActivity extends Activity {
     private ValueCallback<Uri[]> samplePicker;
     private PermissionRequest microphoneRequest;
     private byte[] pendingAudio;
+    private Uri previewUri;
 
     @Override
     public void onCreate(Bundle state) {
@@ -46,7 +50,8 @@ public final class MainActivity extends Activity {
         webView.getSettings().setDomStorageEnabled(true);
         webView.getSettings().setAllowFileAccess(false);
         webView.getSettings().setAllowContentAccess(false);
-        webView.addJavascriptInterface(new Downloads(), "EcoAndroid");
+        previewUri = loadPreviewUri();
+        webView.addJavascriptInterface(new StudioBridge(), "EcoAndroid");
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
@@ -132,6 +137,19 @@ public final class MainActivity extends Activity {
         webView.loadUrl(ORIGIN + "/");
     }
 
+    private Uri loadPreviewUri() {
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(
+                getAssets().open("preview-url.txt"), StandardCharsets.UTF_8))) {
+            String address = reader.readLine();
+            if (address != null && address.matches("https://[a-zA-Z0-9.-]+/?")) {
+                return Uri.parse(address);
+            }
+        } catch (IOException ignored) {
+            // Builds without a preview still support a direct server connection.
+        }
+        return null;
+    }
+
     private static String originOf(Uri uri) {
         return uri.getScheme() + "://" + uri.getEncodedAuthority();
     }
@@ -195,7 +213,26 @@ public final class MainActivity extends Activity {
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
     }
 
-    private final class Downloads {
+    private final class StudioBridge {
+        @JavascriptInterface
+        public boolean hasPreview() {
+            return previewUri != null;
+        }
+
+        @JavascriptInterface
+        public void openPreview() {
+            if (previewUri == null) return;
+            runOnUiThread(() -> {
+                try {
+                    Intent browser = new Intent(Intent.ACTION_VIEW, previewUri);
+                    browser.addCategory(Intent.CATEGORY_BROWSABLE);
+                    startActivity(browser);
+                } catch (ActivityNotFoundException error) {
+                    notifyUser("No se encontró un navegador para abrir el estudio.");
+                }
+            });
+        }
+
         @JavascriptInterface
         public void saveMp3(String base64) {
             if (base64 == null || base64.length() > ((MAX_AUDIO + 2) / 3) * 4) return;

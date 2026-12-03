@@ -24,7 +24,14 @@ export function connectAndroid(refreshEngine) {
   const button = document.querySelector('#server-form button');
   address.value = localStorage.getItem('eco-server') || '';
   panel.hidden = false;
-  panel.open = true;
+  const hasPreview = window.EcoAndroid.hasPreview?.() === true;
+  if (hasPreview) {
+    document.getElementById('android-preview').hidden = false;
+    document.getElementById('open-android-preview').addEventListener('click', () => {
+      window.EcoAndroid.openPreview();
+    });
+  }
+  panel.open = !hasPreview;
   refreshEngine(false);
 
   address.addEventListener('input', () => address.setCustomValidity(''));

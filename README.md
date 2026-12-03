@@ -41,4 +41,6 @@ export ANDROID_HOME=/ruta/al/sdk
 ./android/build-apk.sh
 ```
 
+Si compilas para una vista previa privada de Codex, pasa la URL pública de la vista previa en `ECO_PREVIEW_URL`. El APK mostrará un botón para abrir el navegador e iniciar sesión allí.
+
 El resultado se guarda en `android/out/Eco-Estudio.apk`. Mantén el archivo `android/out/debug.keystore` si quieres instalar futuras compilaciones de prueba como actualizaciones. Para distribución pública se necesita una clave de firma de publicación.
